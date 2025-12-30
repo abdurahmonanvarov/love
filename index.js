@@ -2,10 +2,42 @@
 //     document.body.innerHTML += i + ". I love you<br>";
 // }
 
-let i = 1
-for ( i; i <= 100; i++) {
-    document.body.innerHTML += `<p class="p">${i}. I love you ❤️</p>`;
-}
+const button = document.getElementById("button");
+const clearBtn = document.getElementById("clearBtn");
+const input = document.getElementById("numberInput");
+
+// Click button → inputdagi son bo‘yicha natija chiqarish
+button.addEventListener("click", () => {
+    const value = Number(input.value);
+
+    // eski natijalarni tozalash (DOMni qayta render qilish)
+    const existing = document.querySelectorAll(".p");
+    existing.forEach(p => p.remove());
+
+    if (value <= 0 || isNaN(value)) {
+        alert("Iltimos, to‘g‘ri son kiriting!");
+        return;
+    }
+
+    for (let i = 1; i <= value; i++) {
+        const p = document.createElement("p");
+        p.className = "p";
+        p.textContent = `${i}. I love you ❤️`;
+        document.body.appendChild(p);
+    }
+});
+
+// Clear button → input va natijalarni tozalash
+clearBtn.addEventListener("click", () => {
+    input.value = ""; // inputni tozalash
+
+    // natijalarni tozalash → sahifa qayta renderlangan kabi bo‘ladi
+    const existing = document.querySelectorAll(".p");
+    existing.forEach(p => p.remove());
+});
+
+
+
 
 // | Loop       | Nima uchun       | Qachon         |
 // | ---------- | ---------------- | -------------- |

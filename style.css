@@ -1,5 +1,67 @@
+body{
+    background-color: lightblue;
+    display: flex;
+    justify-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
 .p{
     padding: 0;
     margin: 0;
     color: red;
+    border: 1px solid green;
+    border-radius: 5px;
+    width: 129px;
+    padding: 2px;
 }
+.btn {
+    padding: 10px 20px;
+    background-color: #4CAF50; /* yashil rang */
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 100%;
+    margin-top: 20px;
+}
+
+.btn:hover {
+    background-color: #43a047;
+    transform: translateY(-2px);
+}
+
+.btn:active {
+    transform: scale(0.97);
+}
+
+.btn:disabled {
+    background-color: #9e9e9e;
+    cursor: not-allowed;
+}
+.input {
+    width: 100%;
+    padding: 10px 12px;
+    font-size: 16px;
+    border: 2px solid #ccc;
+    border-radius: 6px;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+/* input bosilganda */
+.input:focus {
+    border-color: #4CAF50;
+    box-shadow: 0 0 8px rgba(76, 175, 80, 0.4);
+}
+
+/* number input ichidagi strelkalarni olib tashlash */
+.input::-webkit-inner-spin-button,
+.input::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+
+
